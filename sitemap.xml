@@ -1100,7 +1100,7 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/blog.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1239,6 +1239,12 @@
   <url>
     <loc>https://www.gruzim.kz/blog/upakovka/upakovka-i-spusk-trenazherov-v-parking.html</loc>
     <lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.gruzim.kz/blog/vivoz-musora/demontazh-dushevoj-kabiny-s-dzhakuzi-6-etazh.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
