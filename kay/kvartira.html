@@ -326,7 +326,7 @@
     <style>
     /* ===== Gruzim.kz · «The Platinum Routes» — B&W edition ===== */
     :root{
-      --ink:#0f1115; --ink-2:#2a2c33; --muted:#7e8089; --muted-2:#a4a6ad;
+      --ink:#0f1115; --ink-2:#2a2c33; --muted:#696b73; --muted-2:#696b73;
       --paper:#ffffff; --paper-2:#f6f6f7; --paper-3:#eeeef0;
       --rule:#e6e6e9; --rule-soft:#f0f0f2;
       --blue:#0f1115; --blue-deep:#000000; --navy:#0f1115;
@@ -682,6 +682,23 @@
 .icon-item:hover{transform:scale(0.95);}
 .icon-item:active{transform:scale(0.92);}
 @media(max-width:900px){.hero-icons{gap:16px 8px;max-width:520px;}.icon-item{flex-basis:150px;}.icon-item svg{width:38px;height:38px;}.icon-item span{font-size:10px;}}@media(max-width:480px){.hero-icons{gap:14px 8px;padding:0 4px;}.icon-item{flex:0 0 calc(50% - 4px);min-width:0;}.icon-item span{overflow-wrap:anywhere;}}@media(max-width:340px){.hero-icons{gap:12px 6px;padding:0;}.icon-item{flex-basis:calc(50% - 3px);gap:6px;}.icon-item svg{width:32px;height:32px;}.icon-item span{font-size:9px;letter-spacing:0;}}
+@media(min-width:0px){
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons),.hero-icons.hero-icons-4{display:flex !important;flex-wrap:wrap;justify-content:center;gap:22px 12px !important;max-width:760px;grid-template-columns:none !important}
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons) .icon-item,.hero-icons.hero-icons-4 .icon-item{flex:0 0 calc(25% - 9px);min-width:0}
+}
+@media(max-width:900px){
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons),.hero-icons.hero-icons-4{gap:18px 8px !important;max-width:560px}
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons) .icon-item,.hero-icons.hero-icons-4 .icon-item{flex-basis:calc(25% - 6px)}
+}
+@media(max-width:768px){
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons),.hero-icons.hero-icons-4{gap:16px 4px !important;max-width:100%;padding:0}
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons) .icon-item,.hero-icons.hero-icons-4 .icon-item{flex-basis:calc(25% - 3px);gap:7px}
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons) .icon-item svg,.hero-icons.hero-icons-4 .icon-item svg{width:32px;height:32px}
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons) .icon-item span,.hero-icons.hero-icons-4 .icon-item span{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
+}
+@media(max-width:339px){
+.gzp .hero-icons.hero-icons-4:not(.gz-hero .hero-icons) .icon-item span,.hero-icons.hero-icons-4 .icon-item span{font-size:9px}
+}
 </style>
 
 <style id="gz-perf-2026">
@@ -888,26 +905,42 @@ html.gz-scrolled nav.breadcrumbs{box-shadow:0 6px 18px rgba(15,23,42,.07);}
     <main>
     <section class="hero">
         <div class="wrap">
-            <span class="eyebrow" data-reveal><span class="dot"></span>Квартирный переезд под ключ в Астане<span class="arr">›</span></span>
-            <h1 data-reveal>Квартирный переезд в Астане — <br>перевезём вашу жизнь, <em>как для себя</em></h1>
-            <p class="lead" data-reveal>Упакуем, разберём и соберём мебель, бережно перевезём и расставим всё по комнатам. Фиксированная цена в договоре, без доплат в процессе.</p>
-            <div class="hero-cta" data-reveal>
+            <span class="eyebrow"><span class="dot"></span>Квартирный переезд под ключ в Астане<span class="arr">›</span></span>
+            <h1>Квартирный переезд в Астане — <br>перевезём вашу жизнь, <em>как для себя</em></h1>
+            <p class="lead">Упакуем, разберём и соберём мебель, бережно перевезём и расставим всё по комнатам. Фиксированная цена в договоре, без доплат в процессе.</p>
+            <div class="hero-cta">
                 <a href="https://wa.me/77010120300?text=Здравствуйте! Хочу обсудить квартирный переезд под ключ." target="_blank" rel="noopener" class="cta cta--solid"><i class="fab fa-whatsapp"></i> Написать в WhatsApp</a>
             </div>
-            <p class="hero-trust" data-reveal><a href="https://g.page/r/CdZy1ITbhee-EBM/review" target="_blank" rel="noopener"><b>5,0</b> в Google</a> и <a href="https://2gis.kz/astana/geo/70000001112483428" target="_blank" rel="noopener">2ГИС</a> · На рынке с <b>2019</b> года · <b>500+</b> переездов · договор и гарантия сохранности</p>
+            <p class="hero-trust"><a href="https://g.page/r/CdZy1ITbhee-EBM/review" target="_blank" rel="noopener"><b>5,0</b> в Google</a> и <a href="https://2gis.kz/astana/geo/70000001112483428" target="_blank" rel="noopener">2ГИС</a> · На рынке с <b>2019</b> года · <b>500+</b> переездов · договор и гарантия сохранности</p>
 
-            <div class="hero-icons">
+            <div class="hero-icons hero-icons-4">
                 <a href="../pereezdkay.html" class="icon-item">
-                    <svg viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/><path d="M3 12v9h18v-9"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
                     <span>Переезд под ключ</span>
                 </a>
-                <a href="mezhgorod.html" class="icon-item">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z"/></svg>
-                    <span>Переезд по Казахстану</span>
-                </a>
                 <a href="ofice.html" class="icon-item">
-                    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="16" y2="15"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="16" y2="15"/></svg>
                     <span>Переезд офиса</span>
+                </a>
+                <a href="mezhgorod.html" class="icon-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z"/></svg>
+                    <span>Междугородный переезд</span>
+                </a>
+                <a href="sklad.html" class="icon-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V8l10-5 10 5v13"/><path d="M6 21v-9h12v9"/><path d="M6 15h12"/><path d="M6 18h12"/></svg>
+                    <span>Переезд склада</span>
+                </a>
+                <a href="salon.html" class="icon-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20"/><path d="M8.1 15.9L20 4"/></svg>
+                    <span>Переезд салона</span>
+                </a>
+                <a href="restoran.html" class="icon-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v20"/><path d="M4 2v6a3 3 0 0 0 6 0V2"/><path d="M17 22V2c-2.2 1.4-3 4-3 7v4h3"/></svg>
+                    <span>Переезд ресторана</span>
+                </a>
+                <a href="ceh.html" class="icon-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V10l6 4V10l6 4V6h4l2 3v12z"/><path d="M2 21h20"/><path d="M7 17h2"/><path d="M12 17h2"/><path d="M17 17h1"/></svg>
+                    <span>Переезд цеха</span>
                 </a>
             </div>
 
@@ -989,7 +1022,7 @@ html.gz-scrolled nav.breadcrumbs{box-shadow:0 6px 18px rgba(15,23,42,.07);}
                 <button class="arrow-btn" id="prevBtn" aria-label="Предыдущий"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
                 <button class="arrow-btn" id="nextBtn" aria-label="Следующий"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
-            <div class="stage-dots" id="dots" aria-hidden="true"></div>
+            <div class="stage-dots" id="dots"></div>
             <div class="gz-interlink-block" style="max-width:900px;margin:0 auto;padding:30px 20px 6px;font-size:.95rem;color:#334155;text-align:center;">
 
             <p><strong>Смотрите также:</strong> <a href="../pereezdkay.html">Переезд под ключ</a> — <a href="mezhgorod.html">Переезд по Казахстану</a> &middot; <a href="ofice.html">Переезд офиса</a>.</p>
@@ -1210,7 +1243,7 @@ html.gz-scrolled nav.breadcrumbs{box-shadow:0 6px 18px rgba(15,23,42,.07);}
                             <input type="text" name="name" placeholder="Ваше имя" required>
                             <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
                         </div>
-                        <select name="citySelect">
+                        <select name="citySelect" aria-label="Размер квартиры">
                             <option value="Студия">Студия</option>
                             <option value="1-комнатная">1-комнатная</option>
                             <option value="2-комнатная">2-комнатная</option>
@@ -1221,7 +1254,7 @@ html.gz-scrolled nav.breadcrumbs{box-shadow:0 6px 18px rgba(15,23,42,.07);}
                         <button type="submit" class="cta cta--solid" id="callbackSubmitBtn">Отправить заявку</button>
                     </form>
                     <div class="form-success" id="callbackSuccess">✅ Спасибо! Мы свяжемся с вами в ближайшее время.</div>
-            <p class="gz-oferta-note" style="font-size:.8rem;color:#94a3b8;margin-top:10px;text-align:center;">Нажимая кнопку «Отправить заявку», вы соглашаетесь с <a href="../oferta.html" style="color:#94a3b8;text-decoration:underline;">условиями публичной оферты</a> и даёте согласие на обработку персональных данных. Услуги могут оказываться привлекаемыми субподрядчиками (независимыми исполнителями).</p>
+            <p class="gz-oferta-note" style="font-size:.8rem;color:#64748b;margin-top:10px;text-align:center;">Нажимая кнопку «Отправить заявку», вы соглашаетесь с <a href="../oferta.html" style="color:#64748b;text-decoration:underline;">условиями публичной оферты</a> и даёте согласие на обработку персональных данных. Услуги могут оказываться привлекаемыми субподрядчиками (независимыми исполнителями).</p>
                 </div>
                 <aside class="contact-side" data-reveal>
                     <h3>Связаться напрямую</h3>
@@ -1355,7 +1388,8 @@ html.gz-scrolled nav.breadcrumbs{box-shadow:0 6px 18px rgba(15,23,42,.07);}
                 card.style.opacity = abs > 2 ? '0' : '1';
                 card.style.pointerEvents = abs > 2 ? 'none' : 'auto';
                 card.classList.toggle('is-active', off === 0);
-                card.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
+                card.removeAttribute('aria-hidden');
+                if (abs > 2) card.setAttribute('inert', ''); else card.removeAttribute('inert');
             });
             dots.forEach(function (d, i) { d.classList.toggle('on', i === active); });
         }

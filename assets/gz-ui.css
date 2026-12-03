@@ -275,6 +275,7 @@ html.gz-menu-open, html.gz-menu-open body { overflow: hidden; }
 #gz-footer li::before { content: none; }
 #gz-footer a { color: #d5dceb; text-decoration: none; transition: color .15s; }
 #gz-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+#gz-footer p a { text-decoration: underline; text-underline-offset: 3px; }
 #gz-footer .gz-f-phone { display: inline-block; margin-bottom: 6px; color: #fff; font-size: 22px; font-weight: var(--gz-fw-bold); letter-spacing: -.01em; }
 #gz-footer .gz-f-hours { font-size: 14px; color: var(--gz-footer-text); }
 #gz-footer .gz-f-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
