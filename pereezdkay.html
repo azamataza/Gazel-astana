@@ -141,12 +141,12 @@
     @media(max-width:500px){
       .features-grid{grid-template-columns:1fr}
     }
-    .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
     .step-item{background:#fff;border-radius:16px;padding:24px 20px;text-align:center;border:1px solid #e2e8f0}
     .step-number{width:44px;height:44px;background:#2563eb;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2em;margin:0 auto 14px}
     .step-item h3{font-size:1em;font-weight:700;margin-bottom:8px}
     .step-item p{font-size:0.85em;color:#64748b}
-    @media(max-width:900px){
+    @media(max-width:700px){
       .steps-grid{grid-template-columns:repeat(2,1fr)}
     }
     @media(max-width:500px){
@@ -165,8 +165,10 @@
     .clients-subtitle{text-align:center;color:#64748b;margin-bottom:30px}
     .clients-slider{display:flex;align-items:center;gap:12px}
     .clients-viewport{overflow:hidden;flex:1}
-    .clients-track{display:flex;transition:transform 0.4s ease}
-    .client-card{flex:0 0 100%;background:#fff;border-radius:20px;padding:20px;border:1px solid #e2e8f0;margin:0 6px}
+    .clients-track{display:flex;gap:16px;transition:transform 0.4s ease}
+    .client-card{flex:0 0 calc((100% - 32px) / 3);min-width:0;background:#fff;border-radius:20px;padding:20px;border:1px solid #e2e8f0;margin:0}
+    @media(max-width:1000px){.client-card{flex-basis:calc((100% - 16px) / 2)}}
+    @media(max-width:640px){.client-card{flex-basis:100%}}
     .client-logo img{max-height:45px;margin-bottom:12px}
     .client-name{font-weight:700;color:#0f172a;margin-bottom:4px}
     .client-type{font-size:0.85em;color:#2563eb;margin-bottom:10px}
@@ -1248,7 +1250,9 @@
             if(clientsTrack && clientsPrev && clientsNext) {
                 const cards = document.querySelectorAll('.client-card');
                 let idx = 0;
-                function showSlide(i) { idx = (i + cards.length) % cards.length; clientsTrack.style.transform = 'translateX(' + (-idx * 100) + '%)'; }
+                function perView() { const vw = clientsTrack.parentElement.clientWidth, w = cards[0].getBoundingClientRect().width; return Math.max(1, Math.round((vw + 16) / (w + 16))); }
+                function showSlide(i) { const max = Math.max(0, cards.length - perView()); idx = i > max ? 0 : (i < 0 ? max : i); clientsTrack.style.transform = 'translateX(' + (-idx * (cards[0].getBoundingClientRect().width + 16)) + 'px)'; }
+                window.addEventListener('resize', () => showSlide(Math.min(idx, Math.max(0, cards.length - perView()))));
                 clientsPrev.addEventListener('click', () => showSlide(idx - 1));
                 clientsNext.addEventListener('click', () => showSlide(idx + 1));
             }
