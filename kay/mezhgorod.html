@@ -416,8 +416,8 @@
     /* ---------- SEO article ---------- */
     .seo-article h2{font-family:var(--serif);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:22px;}
     .seo-article h3{font-family:var(--serif);font-weight:700;font-size:1.3rem;margin:34px 0 14px;}
-    .seo-article p{color:var(--ink-2);margin-bottom:14px;max-width:760px;}
-    .seo-article ul{list-style:none;margin:0 0 16px;max-width:760px;}
+    .seo-article p{color:var(--ink-2);margin-bottom:14px;}
+    .seo-article ul{list-style:none;margin:0 0 16px;}
     .seo-article li{padding:11px 0 11px 22px;position:relative;color:var(--ink-2);border-bottom:1px solid var(--rule-soft);}
     .seo-article li::before{content:"";position:absolute;left:0;top:20px;width:10px;height:1px;background:var(--blue);}
     .seo-article li strong{color:var(--ink);}
@@ -731,6 +731,7 @@ html.gz-scrolled nav.breadcrumbs{box-shadow:0 6px 18px rgba(15,23,42,.07);}
 
 /* FAB: GPU pulse via transform/opacity instead of animated box-shadow */
 .fab-main{animation:none!important;}
+.fab-main{position:relative;}
 .fab-main::after{
   content:'';position:absolute;inset:0;border-radius:50%;background:#0f1115;
   z-index:-1;will-change:transform,opacity;
