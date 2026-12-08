@@ -83,7 +83,7 @@
             m.async = true;
             m.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + GZ_CFG.YM;
             document.head.appendChild(m);
-            ym(GZ_CFG.YM, 'init', { webvisor: true, clickmap: true, accurateTrackBounce: true, trackLinks: true });
+            ym(GZ_CFG.YM, 'init', { webvisor: false, clickmap: true, accurateTrackBounce: true, trackLinks: true });
             var fb = document.createElement('script');
             fb.async = true;
             fb.src = 'https://connect.facebook.net/en_US/fbevents.js';

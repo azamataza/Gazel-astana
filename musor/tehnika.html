@@ -139,7 +139,7 @@
             m.async = true;
             m.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + GZ_CFG.YM;
             document.head.appendChild(m);
-            ym(GZ_CFG.YM, 'init', { webvisor: true, clickmap: true, accurateTrackBounce: true, trackLinks: true });
+            ym(GZ_CFG.YM, 'init', { webvisor: false, clickmap: true, accurateTrackBounce: true, trackLinks: true });
         }
         window.ensureGtagLoaded = loadAnalytics;
         window.GZ = { cfg: GZ_CFG, ready: loadAnalytics, conversion: function () { loadAnalytics(); gtag('event', 'conversion', { send_to: GZ_CFG.ADS_LABEL }); } };
