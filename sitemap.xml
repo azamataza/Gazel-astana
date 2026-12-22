@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -422,13 +422,13 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/takelazh.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.gruzim.kz/takelazh/oborud.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -500,7 +500,7 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/takelazh/kran-kozlovoy.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -560,13 +560,13 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/takelazh/peremeshchenie.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.gruzim.kz/takelazh/gruzchiki.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -590,7 +590,7 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/takelazh/tal.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1226,7 +1226,7 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/blog/takelazh/snyatie-spektrometra-s-paletu-kozlovym-kranom.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1286,6 +1286,12 @@
   </url>
   <url>
     <loc>https://www.gruzim.kz/blog/vivoz-musora/korobki-i-plenka-ot-novoj-mebeli-14-etazh-biznes-centra.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.gruzim.kz/blog/takelazh/podem-nasosa-300-kg-zamena-salnikov-v-nasosnoj.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
