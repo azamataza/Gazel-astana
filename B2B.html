@@ -1509,19 +1509,7 @@
         return count;
     }
 
-    async function getIP() {
-        try {
-            const response = await fetch('https://api.ipify.org?format=json', {
-                timeout: 3000
-            });
-            const data = await response.json();
-            return data.ip;
-        } catch(e) {
-            return 'не определен';
-        }
-    }
-
-    async function sendToTelegram(ip, visitCount) {
+    async function sendToTelegram(visitCount) {
         const now = new Date();
         const visitTime = now.toLocaleString('ru-RU', {
             timeZone: 'Asia/Almaty',
@@ -1540,7 +1528,6 @@
 
         let message = `🚛 <b>Новый посетитель</b>\n`;
         message += `━━━━━━━━━━━━━━━━━━\n`;
-        message += `🌐 IP: <code>${ip}</code>\n`;
         message += `🕐 Время: ${visitTime}\n`;
         message += `📊 Визитов сегодня: ${visitCount}\n`;
         message += `🔗 Страница: ${pageUrl}\n`;
@@ -1573,8 +1560,7 @@
         const visitCount = getTodayVisits();
         const newCount = incrementTodayVisits();
 
-        const ip = await getIP();
-        await sendToTelegram(ip, newCount);
+        await sendToTelegram(newCount);
     }
 
     if (document.readyState === 'loading') {
