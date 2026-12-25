@@ -932,8 +932,8 @@
         }
         document.addEventListener('click', function(e) {
             var a = e.target.closest && e.target.closest('a');
-            if (a && isContactLink(a) && conversionUnlocked) {
-                ensureGtagLoaded();
+            if (a && isContactLink(a) && conversionUnlocked && !/conversion/i.test(a.getAttribute('onclick') || '')) {
+                if (window.GZ && GZ.ready) GZ.ready();
                 gtag('event', 'conversion', { 'send_to': 'AW-17503887977/A9CaCOnFy7ocEOnEwJpB' });
             }
         }, true);
