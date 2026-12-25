@@ -246,3 +246,165 @@
     return wo.apply(window, args);
   };
 })();
+
+/* Проверка номера в заявках. Казахстан (+7 7…, +7 6…) — отправляем сразу; Россия и другие страны — переспрашиваем и помечаем в Telegram;
+   неполный номер — не отправляем. «Успешно» и конверсия — только когда заявка дошла, иначе показываем кнопку WhatsApp. */
+(function () {
+  if (window.__gzLead || !window.fetch || !document.addEventListener) return;
+  window.__gzLead = true;
+  var LEAD = 'gruzim-lead', WA = 'https://wa.me/77010120300?text=';
+  var FOREIGN = /^(998|996|992|993|994|995|375|380|374|373|371|370|372|971|972|90|86|49|48|44|82|91)/;
+
+  function parse(v) {
+    v = String(v || '').trim();
+    var plus = v.charAt(0) === '+', d = v.replace(/\D/g, '');
+    if (!plus && d.indexOf('00') === 0) { plus = true; d = d.slice(2); }
+    if (d.length === 12 && /^78[679]/.test(d)) d = '7' + d.slice(2);          /* +7 8 701 … */
+    else if (d.length === 11 && d.charAt(0) === '8') d = '7' + d.slice(1);    /* 8 701 … */
+    else if (d.length === 10 && !plus && /^[34679]/.test(d)) d = '7' + d;     /* 701 … */
+    if (d.length === 11 && d.charAt(0) === '7') {
+      var disp = '+7 (' + d.slice(1, 4) + ') ' + d.slice(4, 7) + '-' + d.slice(7, 9) + '-' + d.slice(9);
+      if (/^(0000000|1234567)$/.test(d.slice(4))) return { k: 'bad' };
+      if (/^7[67]/.test(d)) return { k: 'kz', d: d, s: disp };
+      return /^7[3489]/.test(d) ? { k: 'ru', d: d, s: disp } : { k: 'bad' };
+    }
+    if (d.charAt(0) !== '7' && d.length <= 15 && ((plus && d.length >= 9) || (d.length >= 11 && FOREIGN.test(d)))) return { k: 'int', d: d, s: '+' + d };
+    return { k: 'bad' };
+  }
+
+  function css() {
+    if (document.getElementById('gz-lead-css')) return;
+    var s = document.createElement('style');
+    s.id = 'gz-lead-css';
+    s.textContent = '#callbackSuccess{display:none!important}' +
+      '.gz-lead{grid-column:1/-1;width:100%;box-sizing:border-box;margin:4px 0 12px;padding:14px 16px;border-radius:12px;border:1px solid #fcd34d;background:#fffbeb;color:#1f2937;font-size:15px;line-height:1.45;text-align:left}' +
+      '.gz-lead.is-ok{border-color:#86efac;background:#f0fdf4}.gz-lead.is-err{border-color:#fca5a5;background:#fef2f2}' +
+      '.gz-lead b{display:block;margin-bottom:2px;color:inherit}' +
+      '.gz-lead .gz-lead-main{display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px 16px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}' +
+      '.gz-lead .gz-lead-wa{background:#15803d}' +
+      '.gz-lead .gz-lead-alt{display:block;width:100%;margin:4px 0 0;padding:10px;border:0;background:none;color:#4b5563;font:inherit;font-size:14px;text-align:center;text-decoration:underline;cursor:pointer}' +
+      '.gz-lead a.gz-lead-link{color:#15803d;text-decoration:underline}' +
+      '.gz-lead-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}';
+    document.head.appendChild(s);
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function telOf(f) { return f.querySelector('input[type="tel"]'); }
+  function btnOf(f) { return f.querySelector('button[type="submit"],input[type="submit"]'); }
+  function clear(f) { var o = f.querySelector('.gz-lead'); if (o) o.parentNode.removeChild(o); }
+  function box(f, cls, title, text) {
+    clear(f); css();
+    var b = el('div', 'gz-lead' + (cls ? ' ' + cls : ''));
+    b.setAttribute('role', cls === 'is-ok' ? 'status' : 'alert');
+    b.appendChild(el('b', '', title.replace(/\+[\d() -]+/, function (n) { return n.replace(/ /g, '\u00a0').replace(/-/g, '\u2011'); })));
+    if (text) b.appendChild(el('span', '', text));
+    var at = btnOf(f);
+    while (at && at.parentNode !== f) at = at.parentNode;
+    f.insertBefore(b, at || null);
+    return b;
+  }
+  function waLink(cls, text, msg) {
+    var a = el('a', cls, text); a.href = WA + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; return a;
+  }
+
+  /* Поле-ловушка: люди его не видят, простые боты заполняют. Такая заявка всё равно придёт, но с пометкой и без конверсии. */
+  function trap(f) {
+    if (f.querySelector('.gz-lead-hp')) return;
+    css();
+    var w = el('div', 'gz-lead-hp'), i = el('input');
+    w.setAttribute('aria-hidden', 'true');
+    i.type = 'text'; i.name = 'gz_extra_field'; i.tabIndex = -1; i.setAttribute('autocomplete', 'off');
+    w.appendChild(i); f.appendChild(w);
+  }
+  document.addEventListener('focusin', function (e) {
+    var f = e.target && e.target.form;
+    if (f && telOf(f)) trap(f);
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.type === 'tel' && t.form) clear(t.form);
+  });
+
+  var pend = null;
+  /* В магазине заказ уходит по клику на кнопку, а не по отправке формы. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#telegram-submit-btn');
+    if (b && b.form) check(e, b.form);
+  }, true);
+  document.addEventListener('submit', function (e) { check(e, e.target); }, true);
+  function check(e, f) {
+    var t = f && f.querySelector && telOf(f);
+    if (!t) return;
+    var p = parse(t.value);
+    function stop() { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (p.k === 'bad') {
+      stop();
+      box(f, 'is-err', 'Проверьте номер телефона', 'Нужен полный номер, например +7 701 012 03 00. Для другой страны начните с «+» и кода.');
+      t.focus();
+      return;
+    }
+    if (p.k !== 'kz' && f.__gzSure !== p.d) {
+      stop();
+      var b = box(f, '', 'Проверьте номер: ' + p.s, 'Казахстанские номера начинаются с +7 7…');
+      var fix = el('button', 'gz-lead-main', 'Исправить номер'), go = el('button', 'gz-lead-alt', 'Номер верный, отправить');
+      fix.type = go.type = 'button';
+      fix.addEventListener('click', function () { clear(f); t.focus(); });
+      go.addEventListener('click', function () {
+        f.__gzSure = p.d; clear(f);
+        if (f.requestSubmit && f.id !== 'checkout-form') f.requestSubmit(); else { var s = btnOf(f); if (s) s.click(); }
+      });
+      b.appendChild(fix); b.appendChild(go);
+      return;
+    }
+    clear(f);
+    t.value = p.s;
+    var hp = f.querySelector('.gz-lead-hp input'), sb = btnOf(f), nm = f.querySelector('input[type="text"]');
+    pend = { f: f, p: p, bot: !!(hp && hp.value), btn: sb, html: sb && sb.innerHTML, name: nm ? nm.value : '', shop: f.id === 'checkout-form' };
+  }
+
+  function plain(o) {
+    var c = {}; for (var k in o) if (k !== 'parse_mode') c[k] = o[k];
+    c.text = String(o.text).replace(/<\/?(b|i|u|s|code|pre|a)(\s[^>]*)?>/gi, '');
+    return c;
+  }
+  var orig = window.fetch;
+  window.fetch = function (u, o) {
+    var x = pend, d = null;
+    if (x && String(u && u.url || u).indexOf(LEAD) > -1 && o && typeof o.body === 'string') {
+      try { d = JSON.parse(o.body); } catch (e) {}
+    }
+    if (!d || String(d.text).indexOf(x.p.s) < 0) return orig.apply(window, arguments);
+    pend = null;
+    var note = x.p.k === 'ru' ? ' ⚠️ Россия, не КЗ' : x.p.k === 'int' ? ' ⚠️ другая страна, не КЗ' : '';
+    if (x.bot) note += ' 🤖 похоже на бота';
+    d.text = String(d.text).replace(x.p.s, function (s) { return s + note; });
+    function send(body) {
+      var q = {}; for (var k in o) q[k] = o[k];
+      q.body = JSON.stringify(body);
+      return orig.call(window, u, q).then(function (r) { if (!r.ok) throw new Error('lead ' + r.status); return r; });
+    }
+    /* Вторая попытка идёт простым текстом: Telegram отклоняет разметку, если клиент написал в сообщении «<». */
+    var job = send(d).catch(function () {
+      return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return send(plain(d)); });
+    });
+    if (x.shop) return job;
+    return new Promise(function (resolve) {
+      function free() { if (x.btn) { x.btn.disabled = false; x.btn.innerHTML = x.html; } }
+      job.then(function (r) {
+        var b = box(x.f, 'is-ok', 'Заявка принята, перезвоним на ' + x.p.s, 'Ошиблись в номере? ');
+        b.lastChild.appendChild(waLink('gz-lead-link', 'Напишите в WhatsApp', 'Здравствуйте! Оставил заявку на сайте, но ошибся в номере. Правильный номер: '));
+        if (x.bot) { free(); x.f.reset(); return; }
+        /* На страницах gruz/ обработчик формы зовёт ensureGtagLoaded, которой не видит: форма зависала на «Отправка...», конверсия терялась. */
+        if (typeof window.ensureGtagLoaded !== 'function') {
+          window.ensureGtagLoaded = function () { if (window.GZ && GZ.ready) GZ.ready(); };
+          setTimeout(function () { try { delete window.ensureGtagLoaded; } catch (e) {} }, 500);
+        }
+        resolve(r);
+      }, function () {
+        /* Обещание не завершаем: обработчик страницы не покажет «успешно» и не засчитает конверсию. */
+        free();
+        var b = box(x.f, 'is-err', 'Заявка не отправилась', 'Проверьте интернет и попробуйте ещё раз или напишите нам в WhatsApp.');
+        b.appendChild(waLink('gz-lead-main gz-lead-wa', 'Написать в WhatsApp', 'Здравствуйте! Заявка с сайта: ' + document.title.split('|')[0].trim() + '\nИмя: ' + x.name + '\nТелефон: ' + x.p.s));
+      });
+    });
+  };
+})();
